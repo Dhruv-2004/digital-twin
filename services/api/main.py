@@ -1,0 +1,13 @@
+# services/api/main.py
+
+from dotenv import load_dotenv
+import os
+
+# 1. Load variables from .env into os.environ
+load_dotenv()
+
+# 2. Retrieve and verify
+hf_key = os.getenv("HF_API_KEY")
+print("HF_API_KEY loaded:", bool(hf_key))
+
+# (Later on, you’ll add FastAPI imports, app = FastAPI(), and your endpoints here.)
