@@ -64,3 +64,17 @@ with st.sidebar:
     st.markdown("Built by Dhruv Suvagiya")
     st.markdown("[GitHub Repo](https://github.com/Dhruv-2004/digital-twin)")
 
+st.write("## 4️⃣ Sleep vs. Exercise Simulation")
+
+minutes = st.slider("Increase sleep duration (min)", 10, 120, 60, step=10)
+
+if st.button("Simulate Effect on Exercise"):
+    res = requests.get("http://localhost:8000/counterfactual/exercise", params={"extra_sleep": minutes})
+    if res.status_code == 200:
+        data = res.json()
+        st.metric(label="Estimated Δ Exercise/week", value=f"{data['delta']} units")
+        st.write(f"💤 Extra Sleep: +{data['extra_sleep_minutes']} min")
+        st.write(f"📉 Original Exercise: {data['original_avg_exercise']} → {data['simulated_avg_exercise']}")
+    else:
+        st.error("API call failed.")
+
